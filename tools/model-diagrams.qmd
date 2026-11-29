@@ -186,10 +186,10 @@ knitr::opts_chunk$set(fig.path = "../vignettes/articles/figures/")
     \path (e3) edge[] node[] {$d_{i,j,3,b}$} (d3);
     \path (e4) edge[] node[] {$d_{i,j,4,b}$} (d4);
 
-    \path (i1) edge[dotted, color = Plum] node[] {$\omega_{i,j}m_{i,1}$} (e1);
-    \path (i2) edge[dotted, color = Plum] node[] {$\omega_{i,j}m_{i,2}$} (e2);
-    \path (i3) edge[dotted, color = Plum] node[] {$\omega_{i,j}m_{i,3}$} (e3);
-    \path (i4) edge[dotted, color = Plum] node[] {$\omega_{i,j}m_{i,4}$} (e4);
+    \path (i1) edge[dotted, color = Plum] node[] {$\omega^\mathrm{U}_{i,j}m_{i,1}$} (e1);
+    \path (i2) edge[dotted, color = Plum] node[] {$\omega^\mathrm{U}_{i,j}m_{i,2}$} (e2);
+    \path (i3) edge[dotted, color = Plum] node[] {$\omega^\mathrm{U}_{i,j}m_{i,3}$} (e3);
+    \path (i4) edge[dotted, color = Plum] node[] {$\omega^\mathrm{U}_{i,j}m_{i,4}$} (e4);
     \path (i5) edge[dotted, color = Plum] node[] {$\omega_{i,j}m_{i,5}$} (m1);
   \end{tikzpicture}
 ```
