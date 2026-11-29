@@ -42,7 +42,8 @@ simulate_diagnoses(
   detect_step_size = 0,
   gamma_obs_scale_trend = 0,
   gamma_obs_drift_sd = 0.02,
-  recent_arrival_completeness = 0
+  recent_arrival_completeness = 0,
+  undiag_age_disc = rep(0, 4)
 )
 ```
 
@@ -186,18 +187,18 @@ simulate_diagnoses(
 
 - gamma_obs_grouped:
 
-  Logical scalar or logical vector of length `nquar` controlling which
-  quarters receive age-stratified external migration observations on the
-  same 4 age groups as `ABROAD_group`. The scalar `gamma_obs` series is
-  always simulated; quarters where `gamma_obs_grouped` is `FALSE` have
-  `-1` rows in `gamma_obs_group`.
+  Logical scalar or logical vector of length `nquar / 4` controlling
+  which calendar years receive age-stratified external migration counts
+  on the same 4 age groups as `ABROAD_group`. The scalar annual
+  `gamma_obs` series is always simulated; years where
+  `gamma_obs_grouped` is `FALSE` have `-1` rows in `gamma_obs_group`.
 
 - gamma_obs_sd:
 
-  Standard deviation, on the log scale, of an independent rolling-annual
-  migration index used by migration models. This evidence informs
-  temporal trend, not absolute migration level. Set to 0 to disable this
-  auxiliary likelihood.
+  Standard deviation, on the log scale, of independent annual
+  (calendar-year) external migration counts used by migration models.
+  This evidence informs temporal trend, not absolute migration level.
+  Set to 0 to disable this auxiliary likelihood.
 
 - gamma_obs_scale:
 
@@ -239,6 +240,13 @@ simulate_diagnoses(
   `cd4_completeness` (a recorded CD4 value is also required) to give the
   overall completeness of the recent-arrival CD4 auxiliary data. Set to
   0 to disable.
+
+- undiag_age_disc:
+
+  Numeric vector of length 4: log-ratio shift in the age-group shares of
+  arrivals with undiagnosed HIV relative to arrivals previously
+  diagnosed abroad (only differences between groups matter); `rep(0, 4)`
+  = same age composition.
 
 ## Value
 
@@ -4909,133 +4917,41 @@ simulate_diagnoses()
 #> integer(0)
 #> 
 #> $stan_data$gamma_obs
-#>   [1] 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-#>  [38] 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-#>  [75] 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-#> [112] 0 0 0 0 0 0 0 0 0
+#>  [1] -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+#> [26] -1 -1 -1 -1 -1
 #> 
 #> $stan_data$gamma_obs_group
-#>        [,1] [,2] [,3] [,4]
-#>   [1,]   -1   -1   -1   -1
-#>   [2,]   -1   -1   -1   -1
-#>   [3,]   -1   -1   -1   -1
-#>   [4,]   -1   -1   -1   -1
-#>   [5,]   -1   -1   -1   -1
-#>   [6,]   -1   -1   -1   -1
-#>   [7,]   -1   -1   -1   -1
-#>   [8,]   -1   -1   -1   -1
-#>   [9,]   -1   -1   -1   -1
-#>  [10,]   -1   -1   -1   -1
-#>  [11,]   -1   -1   -1   -1
-#>  [12,]   -1   -1   -1   -1
-#>  [13,]   -1   -1   -1   -1
-#>  [14,]   -1   -1   -1   -1
-#>  [15,]   -1   -1   -1   -1
-#>  [16,]   -1   -1   -1   -1
-#>  [17,]   -1   -1   -1   -1
-#>  [18,]   -1   -1   -1   -1
-#>  [19,]   -1   -1   -1   -1
-#>  [20,]   -1   -1   -1   -1
-#>  [21,]   -1   -1   -1   -1
-#>  [22,]   -1   -1   -1   -1
-#>  [23,]   -1   -1   -1   -1
-#>  [24,]   -1   -1   -1   -1
-#>  [25,]   -1   -1   -1   -1
-#>  [26,]   -1   -1   -1   -1
-#>  [27,]   -1   -1   -1   -1
-#>  [28,]   -1   -1   -1   -1
-#>  [29,]   -1   -1   -1   -1
-#>  [30,]   -1   -1   -1   -1
-#>  [31,]   -1   -1   -1   -1
-#>  [32,]   -1   -1   -1   -1
-#>  [33,]   -1   -1   -1   -1
-#>  [34,]   -1   -1   -1   -1
-#>  [35,]   -1   -1   -1   -1
-#>  [36,]   -1   -1   -1   -1
-#>  [37,]   -1   -1   -1   -1
-#>  [38,]   -1   -1   -1   -1
-#>  [39,]   -1   -1   -1   -1
-#>  [40,]   -1   -1   -1   -1
-#>  [41,]   -1   -1   -1   -1
-#>  [42,]   -1   -1   -1   -1
-#>  [43,]   -1   -1   -1   -1
-#>  [44,]   -1   -1   -1   -1
-#>  [45,]   -1   -1   -1   -1
-#>  [46,]   -1   -1   -1   -1
-#>  [47,]   -1   -1   -1   -1
-#>  [48,]   -1   -1   -1   -1
-#>  [49,]   -1   -1   -1   -1
-#>  [50,]   -1   -1   -1   -1
-#>  [51,]   -1   -1   -1   -1
-#>  [52,]   -1   -1   -1   -1
-#>  [53,]   -1   -1   -1   -1
-#>  [54,]   -1   -1   -1   -1
-#>  [55,]   -1   -1   -1   -1
-#>  [56,]   -1   -1   -1   -1
-#>  [57,]   -1   -1   -1   -1
-#>  [58,]   -1   -1   -1   -1
-#>  [59,]   -1   -1   -1   -1
-#>  [60,]   -1   -1   -1   -1
-#>  [61,]   -1   -1   -1   -1
-#>  [62,]   -1   -1   -1   -1
-#>  [63,]   -1   -1   -1   -1
-#>  [64,]   -1   -1   -1   -1
-#>  [65,]   -1   -1   -1   -1
-#>  [66,]   -1   -1   -1   -1
-#>  [67,]   -1   -1   -1   -1
-#>  [68,]   -1   -1   -1   -1
-#>  [69,]   -1   -1   -1   -1
-#>  [70,]   -1   -1   -1   -1
-#>  [71,]   -1   -1   -1   -1
-#>  [72,]   -1   -1   -1   -1
-#>  [73,]   -1   -1   -1   -1
-#>  [74,]   -1   -1   -1   -1
-#>  [75,]   -1   -1   -1   -1
-#>  [76,]   -1   -1   -1   -1
-#>  [77,]   -1   -1   -1   -1
-#>  [78,]   -1   -1   -1   -1
-#>  [79,]   -1   -1   -1   -1
-#>  [80,]   -1   -1   -1   -1
-#>  [81,]   -1   -1   -1   -1
-#>  [82,]   -1   -1   -1   -1
-#>  [83,]   -1   -1   -1   -1
-#>  [84,]   -1   -1   -1   -1
-#>  [85,]   -1   -1   -1   -1
-#>  [86,]   -1   -1   -1   -1
-#>  [87,]   -1   -1   -1   -1
-#>  [88,]   -1   -1   -1   -1
-#>  [89,]   -1   -1   -1   -1
-#>  [90,]   -1   -1   -1   -1
-#>  [91,]   -1   -1   -1   -1
-#>  [92,]   -1   -1   -1   -1
-#>  [93,]   -1   -1   -1   -1
-#>  [94,]   -1   -1   -1   -1
-#>  [95,]   -1   -1   -1   -1
-#>  [96,]   -1   -1   -1   -1
-#>  [97,]   -1   -1   -1   -1
-#>  [98,]   -1   -1   -1   -1
-#>  [99,]   -1   -1   -1   -1
-#> [100,]   -1   -1   -1   -1
-#> [101,]   -1   -1   -1   -1
-#> [102,]   -1   -1   -1   -1
-#> [103,]   -1   -1   -1   -1
-#> [104,]   -1   -1   -1   -1
-#> [105,]   -1   -1   -1   -1
-#> [106,]   -1   -1   -1   -1
-#> [107,]   -1   -1   -1   -1
-#> [108,]   -1   -1   -1   -1
-#> [109,]   -1   -1   -1   -1
-#> [110,]   -1   -1   -1   -1
-#> [111,]   -1   -1   -1   -1
-#> [112,]   -1   -1   -1   -1
-#> [113,]   -1   -1   -1   -1
-#> [114,]   -1   -1   -1   -1
-#> [115,]   -1   -1   -1   -1
-#> [116,]   -1   -1   -1   -1
-#> [117,]   -1   -1   -1   -1
-#> [118,]   -1   -1   -1   -1
-#> [119,]   -1   -1   -1   -1
-#> [120,]   -1   -1   -1   -1
+#>       [,1] [,2] [,3] [,4]
+#>  [1,]   -1   -1   -1   -1
+#>  [2,]   -1   -1   -1   -1
+#>  [3,]   -1   -1   -1   -1
+#>  [4,]   -1   -1   -1   -1
+#>  [5,]   -1   -1   -1   -1
+#>  [6,]   -1   -1   -1   -1
+#>  [7,]   -1   -1   -1   -1
+#>  [8,]   -1   -1   -1   -1
+#>  [9,]   -1   -1   -1   -1
+#> [10,]   -1   -1   -1   -1
+#> [11,]   -1   -1   -1   -1
+#> [12,]   -1   -1   -1   -1
+#> [13,]   -1   -1   -1   -1
+#> [14,]   -1   -1   -1   -1
+#> [15,]   -1   -1   -1   -1
+#> [16,]   -1   -1   -1   -1
+#> [17,]   -1   -1   -1   -1
+#> [18,]   -1   -1   -1   -1
+#> [19,]   -1   -1   -1   -1
+#> [20,]   -1   -1   -1   -1
+#> [21,]   -1   -1   -1   -1
+#> [22,]   -1   -1   -1   -1
+#> [23,]   -1   -1   -1   -1
+#> [24,]   -1   -1   -1   -1
+#> [25,]   -1   -1   -1   -1
+#> [26,]   -1   -1   -1   -1
+#> [27,]   -1   -1   -1   -1
+#> [28,]   -1   -1   -1   -1
+#> [29,]   -1   -1   -1   -1
+#> [30,]   -1   -1   -1   -1
 #> 
 #> $stan_data$gamma_obs_sd
 #> [1] 0
@@ -5181,16 +5097,9 @@ simulate_diagnoses()
 #>  [1]   4  12  20  28  36  44  52  60  68  76  84  92 100 108 116
 #> 
 #> $stan_data$sim_config$gamma_obs_grouped
-#>   [1] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
-#>  [13] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
-#>  [25] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
-#>  [37] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
-#>  [49] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
-#>  [61] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
-#>  [73] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
-#>  [85] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
-#>  [97] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
-#> [109] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+#>  [1] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+#> [13] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+#> [25] FALSE FALSE FALSE FALSE FALSE FALSE
 #> 
 #> $stan_data$sim_config$gamma_obs_sd
 #> [1] 0
@@ -5215,6 +5124,9 @@ simulate_diagnoses()
 #> 
 #> $stan_data$sim_config$recent_arrival_completeness
 #> [1] 0
+#> 
+#> $stan_data$sim_config$undiag_age_disc
+#> [1] 0 0 0 0
 #> 
 #> $stan_data$sim_config$init_props
 #> [1] 7.3348177 3.4768525 1.3018907 0.2978568

@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">cd4backcalc</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.4</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.5</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -36,7 +36,7 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Simulate HIV Epidemic Data</h1>
-      <small class="dont-index">Source: <a href="https://github.com/pkirwan/cd4backcalc/blob/v0.2.4/R/sim_diags.R" class="external-link"><code>R/sim_diags.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/pkirwan/cd4backcalc/blob/v0.2.5/R/sim_diags.R" class="external-link"><code>R/sim_diags.R</code></a></small>
       <div class="d-none name"><code>simulate_diagnoses.Rd</code></div>
     </div>
 
@@ -83,7 +83,8 @@
 <span>  detect_step_size <span class="op">=</span> <span class="fl">0</span>,</span>
 <span>  gamma_obs_scale_trend <span class="op">=</span> <span class="fl">0</span>,</span>
 <span>  gamma_obs_drift_sd <span class="op">=</span> <span class="fl">0.02</span>,</span>
-<span>  recent_arrival_completeness <span class="op">=</span> <span class="fl">0</span></span>
+<span>  recent_arrival_completeness <span class="op">=</span> <span class="fl">0</span>,</span>
+<span>  undiag_age_disc <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">4</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -224,16 +225,16 @@ to place observations at specific quarters.</p></dd>
 
 <dt id="arg-gamma-obs-grouped">gamma_obs_grouped<a class="anchor" aria-label="anchor" href="#arg-gamma-obs-grouped"></a></dt>
 <dd><p>Logical scalar or logical vector of length
-<code>nquar</code> controlling which quarters receive age-stratified external
-migration observations on the same 4 age groups as <code>ABROAD_group</code>.
-The scalar <code>gamma_obs</code> series is always simulated; quarters where
+<code>nquar / 4</code> controlling which calendar years receive age-stratified
+external migration counts on the same 4 age groups as <code>ABROAD_group</code>.
+The scalar annual <code>gamma_obs</code> series is always simulated; years where
 <code>gamma_obs_grouped</code> is <code>FALSE</code> have <code>-1</code> rows in
 <code>gamma_obs_group</code>.</p></dd>
 
 
 <dt id="arg-gamma-obs-sd">gamma_obs_sd<a class="anchor" aria-label="anchor" href="#arg-gamma-obs-sd"></a></dt>
-<dd><p>Standard deviation, on the log scale, of an independent
-rolling-annual migration index used by migration models.
+<dd><p>Standard deviation, on the log scale, of independent
+annual (calendar-year) external migration counts used by migration models.
 This evidence informs temporal trend, not absolute migration level. Set
 to 0 to disable this auxiliary likelihood.</p></dd>
 
@@ -279,6 +280,13 @@ avidity testing done and a recorded year of arrival. Combined
 multiplicatively with <code>cd4_completeness</code> (a recorded CD4 value is
 also required) to give the overall completeness of the recent-arrival
 CD4 auxiliary data. Set to 0 to disable.</p></dd>
+
+
+<dt id="arg-undiag-age-disc">undiag_age_disc<a class="anchor" aria-label="anchor" href="#arg-undiag-age-disc"></a></dt>
+<dd><p>Numeric vector of length 4: log-ratio shift in the
+age-group shares of arrivals with undiagnosed HIV relative to arrivals
+previously diagnosed abroad (only differences between groups matter);
+<code>rep(0, 4)</code> = same age composition.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -4950,133 +4958,41 @@ CD4 auxiliary data. Set to 0 to disable.</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span> integer(0)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $stan_data$gamma_obs</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   [1] 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [38] 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [75] 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [112] 0 0 0 0 0 0 0 0 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [1] -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [26] -1 -1 -1 -1 -1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $stan_data$gamma_obs_group</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        [,1] [,2] [,3] [,4]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   [1,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   [2,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   [3,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   [4,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   [5,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   [6,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   [7,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   [8,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   [9,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [10,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [11,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [12,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [13,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [14,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [15,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [16,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [17,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [18,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [19,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [20,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [21,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [22,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [23,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [24,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [25,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [26,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [27,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [28,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [29,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [30,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [31,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [32,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [33,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [34,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [35,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [36,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [37,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [38,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [39,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [40,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [41,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [42,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [43,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [44,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [45,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [46,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [47,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [48,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [49,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [50,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [51,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [52,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [53,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [54,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [55,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [56,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [57,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [58,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [59,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [60,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [61,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [62,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [63,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [64,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [65,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [66,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [67,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [68,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [69,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [70,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [71,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [72,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [73,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [74,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [75,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [76,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [77,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [78,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [79,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [80,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [81,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [82,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [83,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [84,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [85,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [86,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [87,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [88,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [89,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [90,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [91,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [92,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [93,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [94,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [95,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [96,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [97,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [98,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [99,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [100,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [101,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [102,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [103,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [104,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [105,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [106,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [107,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [108,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [109,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [110,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [111,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [112,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [113,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [114,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [115,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [116,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [117,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [118,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [119,]   -1   -1   -1   -1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [120,]   -1   -1   -1   -1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       [,1] [,2] [,3] [,4]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [1,]   -1   -1   -1   -1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [2,]   -1   -1   -1   -1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [3,]   -1   -1   -1   -1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [4,]   -1   -1   -1   -1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [5,]   -1   -1   -1   -1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [6,]   -1   -1   -1   -1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [7,]   -1   -1   -1   -1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [8,]   -1   -1   -1   -1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [9,]   -1   -1   -1   -1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [10,]   -1   -1   -1   -1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [11,]   -1   -1   -1   -1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [12,]   -1   -1   -1   -1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [13,]   -1   -1   -1   -1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [14,]   -1   -1   -1   -1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [15,]   -1   -1   -1   -1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [16,]   -1   -1   -1   -1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [17,]   -1   -1   -1   -1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [18,]   -1   -1   -1   -1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [19,]   -1   -1   -1   -1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [20,]   -1   -1   -1   -1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [21,]   -1   -1   -1   -1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [22,]   -1   -1   -1   -1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [23,]   -1   -1   -1   -1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [24,]   -1   -1   -1   -1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [25,]   -1   -1   -1   -1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [26,]   -1   -1   -1   -1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [27,]   -1   -1   -1   -1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [28,]   -1   -1   -1   -1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [29,]   -1   -1   -1   -1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [30,]   -1   -1   -1   -1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $stan_data$gamma_obs_sd</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0</span>
@@ -5222,16 +5138,9 @@ CD4 auxiliary data. Set to 0 to disable.</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  [1]   4  12  20  28  36  44  52  60  68  76  84  92 100 108 116</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $stan_data$sim_config$gamma_obs_grouped</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   [1] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [13] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [25] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [37] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [49] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [61] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [73] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [85] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [97] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [109] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [1] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [13] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [25] FALSE FALSE FALSE FALSE FALSE FALSE</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $stan_data$sim_config$gamma_obs_sd</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0</span>
@@ -5256,6 +5165,9 @@ CD4 auxiliary data. Set to 0 to disable.</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $stan_data$sim_config$recent_arrival_completeness</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $stan_data$sim_config$undiag_age_disc</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0 0 0 0</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $stan_data$sim_config$init_props</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 7.3348177 3.4768525 1.3018907 0.2978568</span>

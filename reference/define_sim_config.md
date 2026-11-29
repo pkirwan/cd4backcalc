@@ -42,7 +42,8 @@ define_sim_config(
   detect_step_size = 0,
   gamma_obs_scale_trend = 0,
   gamma_obs_drift_sd = 0.02,
-  recent_arrival_completeness = 0
+  recent_arrival_completeness = 0,
+  undiag_age_disc = rep(0, 4)
 )
 ```
 
@@ -168,11 +169,11 @@ define_sim_config(
 
 - gamma_obs_grouped:
 
-  Logical scalar or logical vector of length `nquar` controlling which
-  quarters receive age-stratified external migration observations on the
-  same 4 age groups as `ABROAD_group`. The scalar `gamma_obs` series is
-  always simulated; quarters where `gamma_obs_grouped` is `FALSE` have
-  `-1` rows in `gamma_obs_group`.
+  Logical scalar or logical vector of length `nquar / 4` controlling
+  which calendar years receive age-stratified external migration counts
+  on the same 4 age groups as `ABROAD_group`. The scalar annual
+  `gamma_obs` series is always simulated; years where
+  `gamma_obs_grouped` is `FALSE` have `-1` rows in `gamma_obs_group`.
 
 - abroad_age_trend:
 
@@ -209,6 +210,13 @@ define_sim_config(
   `cd4_completeness` (a recorded CD4 value is also required) to give the
   overall completeness of the recent-arrival CD4 auxiliary data. Set to
   0 to disable.
+
+- undiag_age_disc:
+
+  Numeric vector of length 4: log-ratio shift in the age-group shares of
+  arrivals with undiagnosed HIV relative to arrivals previously
+  diagnosed abroad (only differences between groups matter); `rep(0, 4)`
+  = same age composition.
 
 ## Value
 

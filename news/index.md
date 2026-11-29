@@ -1,5 +1,23 @@
 # Changelog
 
+## Changes in v0.2.5
+
+#### Improvements
+
+- Age-specific migration models now allow arrivals with undiagnosed HIV
+  to differ in age composition from arrivals previously diagnosed
+  abroad, via a sum-to-zero log-ratio discrepancy with prior SD
+  `stan_data$abroad_age_disc_scale` (default 0.3).
+- New `plot_estimates(quantity = "abroad_age_disc")` summarises the
+  posterior discrepancy by age group.
+- External migration data (`gamma_obs`, `gamma_obs_group`) are now
+  annual calendar-year counts (length `nyear`, `-1` for a missing year)
+  rather than a quarterly rolling-annual series, as overlapping windows
+  over-weighted this evidence.
+  [`simulate_diagnoses()`](https://pkirwan.github.io/cd4backcalc/reference/simulate_diagnoses.md)
+  generates annual counts and `gamma_obs_grouped` now has one value per
+  year.
+
 ## Changes in v0.2.4
 
 #### Improvements

@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">cd4backcalc</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.4</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.5</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -61,7 +61,7 @@
       <h1>Model types</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/pkirwan/cd4backcalc/blob/v0.2.4/vignettes/articles/model-types.Rmd" class="external-link"><code>vignettes/articles/model-types.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/pkirwan/cd4backcalc/blob/v0.2.5/vignettes/articles/model-types.Rmd" class="external-link"><code>vignettes/articles/model-types.Rmd</code></a></small>
       <div class="d-none name"><code>model-types.Rmd</code></div>
     </div>
 
@@ -244,14 +244,15 @@ distinguish between HIV acquired in the UK and abroad, and estimate
 trends in migration. Both the age-independent and age-dependent models
 can be extended to include migration transitions, as well as models with
 RITA evidence, see Kirwan et al. (2026).</p>
-<p>Migration models can optionally use an independent rolling-annual
-migration index to inform the shape of total migration with HIV. Supply
-its logged values in <code>gamma_obs</code> and set
+<p>Migration models can optionally use independent annual
+(calendar-year) migration counts to inform the shape of total migration
+with HIV. Supply their logged values in <code>gamma_obs</code> (length
+<code>nyear</code>, <code>-1</code> for a missing year) and set
 <code>gamma_obs_sd &gt; 0</code>; the free offset leaves the absolute
 level to be identified by the HIV surveillance data. Age-independent
 models use only this overall series. Age-dependent models can
-additionally use grouped observations through
-<code>gamma_obs_group</code>. The index must be independent of the HIV,
+additionally use grouped counts through <code>gamma_obs_group</code>
+(<code>nyear</code> x 4). The counts must be independent of the HIV,
 AIDS, CD4, and previous-diagnosis counts in the model likelihood.</p>
 <div class="figure">
 <img src="figures/migration-model-1.png" alt="Figure: Migration-adjusted CD4-staged back-calculation model." width="100%"><p class="caption">

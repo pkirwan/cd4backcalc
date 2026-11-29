@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">cd4backcalc</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.4</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.5</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -36,9 +36,18 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/pkirwan/cd4backcalc/blob/v0.2.4/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/pkirwan/cd4backcalc/blob/v0.2.5/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.2.5" id="changes-in-v025">Changes in v0.2.5<a class="anchor" aria-label="anchor" href="#changes-in-v025"></a></h2>
+<div class="section level4">
+<h4 id="improvements-0-2-5">Improvements<a class="anchor" aria-label="anchor" href="#improvements-0-2-5"></a></h4>
+<ul><li>Age-specific migration models now allow arrivals with undiagnosed HIV to differ in age composition from arrivals previously diagnosed abroad, via a sum-to-zero log-ratio discrepancy with prior SD <code>stan_data$abroad_age_disc_scale</code> (default 0.3).</li>
+<li>New <code>plot_estimates(quantity = "abroad_age_disc")</code> summarises the posterior discrepancy by age group.</li>
+<li>External migration data (<code>gamma_obs</code>, <code>gamma_obs_group</code>) are now annual calendar-year counts (length <code>nyear</code>, <code>-1</code> for a missing year) rather than a quarterly rolling-annual series, as overlapping windows over-weighted this evidence. <code><a href="../reference/simulate_diagnoses.html">simulate_diagnoses()</a></code> generates annual counts and <code>gamma_obs_grouped</code> now has one value per year.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.2.4" id="changes-in-v024">Changes in v0.2.4<a class="anchor" aria-label="anchor" href="#changes-in-v024"></a></h2>
 <div class="section level4">
